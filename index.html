@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station Report — Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="sheet">
+
+    <header class="sheet-header">
+      <div>
+        <span class="eyebrow">METEOROLOGICAL BULLETIN</span>
+        <h1>Station Report</h1>
+      </div>
+      <div class="header-time" id="clockNow">--:--</div>
+    </header>
+
+    <!-- Search row -->
+    <section class="search-row">
+      <form id="searchForm" autocomplete="off">
+        <input type="text" id="cityInput" placeholder="Enter city name…" aria-label="City name">
+        <button type="submit" id="searchBtn">LOOK UP</button>
+      </form>
+      <button id="locateBtn" type="button" title="Use my current location">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>My location</span>
+      </button>
+    </section>
+
+    <p id="statusLine" class="status-line" role="status"></p>
+
+    <!-- Main report -->
+    <main id="reportPanel" class="report-panel" hidden>
+
+      <div class="report-top">
+        <div class="location-block">
+          <h2 id="locName">—</h2>
+          <span id="locMeta" class="loc-meta">—</span>
+        </div>
+        <div class="top-right">
+          <span id="dayBadge" class="day-badge">—</span>
+          <span id="updatedAt" class="updated-at">—</span>
+        </div>
+      </div>
+
+      <div class="report-main">
+        <div class="icon-block">
+          <div id="weatherIcon" class="weather-icon" aria-hidden="true"></div>
+          <span id="condText" class="cond-text">—</span>
+        </div>
+        <div class="temp-block">
+          <span id="tempMain" class="temp-main">--°</span>
+          <span id="feelsLike" class="feels-like">Feels like --°</span>
+        </div>
+      </div>
+
+      <div class="gauges">
+        <div class="gauge">
+          <span class="gauge-label">HUMIDITY</span>
+          <span id="gaugeHumidity" class="gauge-value">--%</span>
+        </div>
+        <div class="gauge">
+          <span class="gauge-label">WIND</span>
+          <span id="gaugeWind" class="gauge-value">-- km/h</span>
+          <span id="gaugeWindDir" class="gauge-sub">--</span>
+        </div>
+        <div class="gauge">
+          <span class="gauge-label">PRESSURE</span>
+          <span id="gaugePressure" class="gauge-value">-- hPa</span>
+        </div>
+        <div class="gauge">
+          <span class="gauge-label">PRECIP</span>
+          <span id="gaugePrecip" class="gauge-value">-- mm</span>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
